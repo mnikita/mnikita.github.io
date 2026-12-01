@@ -15,11 +15,6 @@ showInPostList = true
 center_figures = true
 
 [[params.deliverables]]
-name = "Project report"
-url = "report.pdf"
-kind = "pdf"
-
-[[params.deliverables]]
 name = "Demo video"
 url = "#demo-video"
 kind = "video"
@@ -165,7 +160,6 @@ The next improvements would be automated camera/robot calibration, integrated pl
 
 ## Resources and credits
 
-- **[Report (PDF)](report.pdf):** detailed methods, perception evaluation, and system diagrams.
 - **[Demo video](#demo-video) and [Mid-term demo](#midterm-demo)**
 - **My role:** key perception and behavior architecture; free-space selection, three-point corner hypotheses, image-based pose estimation, hierarchical queues, and state-machine orchestration.
 - **Team:** The Blockbusters, a five-person project team.
