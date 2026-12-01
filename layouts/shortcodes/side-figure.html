@@ -1,0 +1,6 @@
+{{- $src := .Get "src" -}}
+{{- $url := partial "page-asset.html" (dict "page" .Page "src" $src) -}}
+<figure class="side-figure">
+  <img src="{{ $url }}" alt="{{ .Get "alt" }}">
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

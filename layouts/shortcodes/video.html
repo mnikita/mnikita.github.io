@@ -1,0 +1,5 @@
+{{- $src := .Get "src" -}}
+{{- $url := partial "page-asset.html" (dict "page" .Page "src" $src) -}}
+<video controls playsinline preload="metadata"{{ with .Get "id" }} id="{{ . }}"{{ end }}{{ with .Get "alt" }} aria-label="{{ . }}"{{ end }}>
+  <source src="{{ $url }}" type="video/mp4">
+</video>

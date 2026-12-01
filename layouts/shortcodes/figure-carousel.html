@@ -1,0 +1,16 @@
+<div class="figure-carousel">
+  <button type="button" class="figure-carousel-btn figure-carousel-prev" aria-label="Previous figure">‹</button>
+  <div class="figure-carousel-viewport">
+    <div class="figure-carousel-track">
+      {{- range split (replace .Inner "\r\n" "\n") "\n" -}}
+        {{- $line := trim . " \t\r" -}}
+        {{- if $line -}}
+        <div class="figure-slide">
+          {{- partial "figure-from-line.html" $line -}}
+        </div>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  </div>
+  <button type="button" class="figure-carousel-btn figure-carousel-next" aria-label="Next figure">›</button>
+</div>

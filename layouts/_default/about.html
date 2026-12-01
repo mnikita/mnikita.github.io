@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="post-article about-article">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+</article>
+{{/* Keyword browser is paused. Restore the hr_keywords front matter to show it again. */}}
+{{ partial "hr-projects.html" . }}
+{{ end }}

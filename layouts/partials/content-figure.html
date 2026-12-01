@@ -1,0 +1,4 @@
+<figure class="content-figure">
+  <img src="{{ partial "public-url.html" .src }}" alt="{{ .alt }}">
+  {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

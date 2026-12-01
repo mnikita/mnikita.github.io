@@ -1,0 +1,20 @@
+<div class="deliverables about-contacts">
+  {{- with .Get "email" -}}
+  <a class="deliverable" href="mailto:{{ . }}">
+    <span class="deliverable-icon" aria-hidden="true">{{ partial "deliverable-icon.html" (dict "kind" "email") }}</span>
+    <span>Email</span>
+  </a>
+  {{- end -}}
+  {{- with .Get "linkedin" -}}
+  <a class="deliverable" href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">
+    <span class="deliverable-icon" aria-hidden="true">{{ partial "deliverable-icon.html" (dict "kind" "linkedin") }}</span>
+    <span>LinkedIn</span>
+  </a>
+  {{- end -}}
+  {{- with .Get "github" -}}
+  <a class="deliverable" href="{{ . | safeURL }}" target="_blank" rel="noopener noreferrer">
+    <span class="deliverable-icon" aria-hidden="true">{{ partial "deliverable-icon.html" (dict "kind" "github") }}</span>
+    <span>GitHub</span>
+  </a>
+  {{- end -}}
+</div>

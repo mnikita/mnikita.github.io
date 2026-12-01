@@ -1,0 +1,13 @@
+{{- $page := .page -}}
+{{- $raw := .src -}}
+{{- if not $raw -}}
+  {{- return "" -}}
+{{- end -}}
+{{- $path := strings.TrimPrefix "./" $raw -}}
+{{- with $page.Resources.Get $path -}}
+  {{- return .RelPermalink -}}
+{{- end -}}
+{{- with $page.Resources.GetMatch (path.Base $path) -}}
+  {{- return .RelPermalink -}}
+{{- end -}}
+{{- return partial "public-url.html" $raw -}}

@@ -1,0 +1,59 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $width := "" -}}
+{{- with .Attributes.width -}}
+  {{- $raw := printf "%s" . -}}
+  {{- if findRE `%` $raw -}}
+    {{- $width = $raw -}}
+  {{- else if findRE `^[0-9]*\.?[0-9]+$` $raw -}}
+    {{- $n := float $raw -}}
+    {{- if and (gt $n 0) (le $n 1) -}}
+      {{- $width = printf "%g%%" (mul $n 100) -}}
+    {{- else -}}
+      {{- errorf "Image width %q must be a fraction from 0 to 1, or a CSS percentage. See %s" $raw $.Position -}}
+    {{- end -}}
+  {{- else -}}
+    {{- errorf "Image width %q must be a fraction from 0 to 1, or a CSS percentage. See %s" $raw $.Position -}}
+  {{- end -}}
+{{- end -}}
+{{- $ext := lower (path.Ext $u.Path) -}}
+{{- $mime := "" -}}
+{{- if eq $ext ".mp4" -}}
+  {{- $mime = "video/mp4" -}}
+{{- else if eq $ext ".webm" -}}
+  {{- $mime = "video/webm" -}}
+{{- else if or (eq $ext ".ogv") (eq $ext ".ogg") -}}
+  {{- $mime = "video/ogg" -}}
+{{- else if eq $ext ".mov" -}}
+  {{- $mime = "video/quicktime" -}}
+{{- end -}}
+{{- $id := .Attributes.id -}}
+{{- if $mime -}}
+<video controls playsinline preload="metadata"
+  {{- with $id }} id="{{ . }}"{{ end -}}
+  {{- with .PlainText }} aria-label="{{ . }}"{{ end -}}
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- with $width }} class="image-width" style="width: {{ . }}"{{ end -}}
+>
+  <source src="{{ $src | safeURL }}" type="{{ $mime }}">
+</video>
+{{- else -}}
+<img src="{{ $src | safeURL }}"
+  {{- with .PlainText }} alt="{{ . }}"{{ end -}}
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- with $width }} class="image-width" style="width: {{ . }}"{{ end -}}
+>
+{{- end -}}
+{{- /* chomp */ -}}

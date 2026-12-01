@@ -1,0 +1,35 @@
+{{- $keywords := .Params.hr_keywords -}}
+{{- if $keywords -}}
+{{- $projects := slice -}}
+{{- range where site.RegularPages "Section" "projects" -}}
+  {{- if and (not .Params.template) (not .Params.hrExclude) -}}
+    {{- $projects = $projects | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $projects = sort $projects "Params.weight" "asc" -}}
+<section class="hr-section" aria-label="Projects by keyword">
+  <h2>Projects by keyword</h2>
+  <p class="hr-intro">Select a topic. Matching project pages appear three at a time, in the same cards as on the Projects page.</p>
+  <div class="hr-keywords" role="group" aria-label="Keywords">
+    {{- range $keywords -}}
+      {{- $tags := slice -}}
+      {{- range .tags -}}
+        {{- $tags = $tags | append (lower .) -}}
+      {{- end -}}
+    <button type="button" class="hr-keyword{{ if .default }} is-selected{{ end }}" data-tags="{{ delimit $tags "|" }}" aria-pressed="{{ if .default }}true{{ else }}false{{ end }}">{{ .name }}</button>
+    {{- end -}}
+  </div>
+  <div class="hr-carousel">
+    <button type="button" class="hr-carousel-btn hr-carousel-prev" aria-label="Previous projects">‹</button>
+    <div class="hr-carousel-viewport">
+      <div class="hr-carousel-track">
+        {{- range $projects -}}
+          {{- partial "project-card.html" . -}}
+        {{- end -}}
+      </div>
+    </div>
+    <button type="button" class="hr-carousel-btn hr-carousel-next" aria-label="Next projects">›</button>
+  </div>
+  <p class="hr-empty">No projects are tagged with this keyword yet.</p>
+</section>
+{{- end -}}

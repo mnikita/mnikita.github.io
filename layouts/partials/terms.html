@@ -1,0 +1,28 @@
+{{- /*
+For a given taxonomy, renders a list of terms assigned to the page.
+
+@context {page} page The current page.
+@context {string} taxonomy The taxonomy.
+@context {string} label Optional label. Defaults to the taxonomy title.
+
+@example: {{ partial "terms.html" (dict "taxonomy" "tags" "page" . "label" "Technologies") }}
+*/}}
+
+{{- $page := .page }}
+{{- $taxonomy := .taxonomy }}
+{{- $customLabel := .label }}
+
+{{- with $page.GetTerms $taxonomy }}
+  {{- $label := $customLabel }}
+  {{- if not $label }}
+    {{- $label = (index . 0).Parent.LinkTitle }}
+  {{- end }}
+  <div class="terms-wrapper">
+    <div class="terms-label">{{ $label }}:</div>
+    <ul class="terms-list">
+      {{- range . }}
+        <li class="terms-item"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+{{- end }}

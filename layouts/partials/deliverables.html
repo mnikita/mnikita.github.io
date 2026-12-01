@@ -1,0 +1,22 @@
+{{- $page := . -}}
+{{- with $page.Params.deliverables }}
+<div class="deliverables">
+  {{- range . }}
+    {{- $kind := .kind | default "pdf" -}}
+    {{- $url := .url | default "" -}}
+    {{- $external := or (strings.HasPrefix $url "http://") (strings.HasPrefix $url "https://") -}}
+    {{- if $url }}
+    <a class="deliverable{{ if eq $kind "play" }} deliverable-primary{{ end }}" href="{{ $url | safeURL }}"{{ partial "external-link-attrs.html" (dict "external" $external) | safeHTMLAttr }}>
+      <span class="deliverable-icon" aria-hidden="true">{{ partial "deliverable-icon.html" (dict "kind" $kind) }}</span>
+      <span>{{ .name }}</span>
+    </a>
+    {{- else }}
+    <span class="deliverable deliverable-pending">
+      <span class="deliverable-icon" aria-hidden="true">{{ partial "deliverable-icon.html" (dict "kind" $kind) }}</span>
+      <span>{{ .name }}</span>
+      {{- with .note }}<span class="deliverable-note">{{ . }}</span>{{ end }}
+    </span>
+    {{- end }}
+  {{- end }}
+</div>
+{{- end }}

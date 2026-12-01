@@ -1,0 +1,7 @@
+{{- $parts := split . "|" -}}
+{{- $src := trim (index $parts 0) " \t" -}}
+{{- $alt := "" -}}
+{{- $caption := "" -}}
+{{- if ge (len $parts) 2 -}}{{- $alt = trim (index $parts 1) " \t" -}}{{- end -}}
+{{- if ge (len $parts) 3 -}}{{- $caption = trim (index $parts 2) " \t" -}}{{- end -}}
+{{- partial "content-figure.html" (dict "src" $src "alt" $alt "caption" $caption) -}}

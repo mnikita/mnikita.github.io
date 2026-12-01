@@ -1,0 +1,13 @@
+<section class="home-featured" aria-label="Featured projects">
+  <div class="home-featured-head">
+    <h2>Featured projects</h2>
+    <a class="all-projects-btn" href="{{ "projects/" | relURL }}">More Projects -&gt;</a>
+  </div>
+  <div class="featured-grid">
+    {{- range slice "in-context-exploration" "irobman" "shape-assembly" -}}
+      {{- with site.GetPage (printf "/projects/%s" .) -}}
+        {{- partial "project-card.html" . -}}
+      {{- end -}}
+    {{- end -}}
+  </div>
+</section>

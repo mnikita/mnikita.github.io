@@ -1,0 +1,5 @@
+{{- $raw := or .Params.card_image .Params.main_image -}}
+{{- if not $raw -}}
+  {{- return "" -}}
+{{- end -}}
+{{- return partial "page-asset.html" (dict "page" . "src" $raw) -}}

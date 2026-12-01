@@ -1,0 +1,25 @@
+<div class="figure-carousel">
+  <button type="button" class="figure-carousel-btn figure-carousel-prev" aria-label="Previous figures">‹</button>
+  <div class="figure-carousel-viewport">
+    <div class="figure-carousel-track">
+      {{- range split (replace .Inner "\r\n" "\n") "\n---\n" -}}
+        {{- $lines := split . "\n" -}}
+        {{- $figures := slice -}}
+        {{- range $lines -}}
+          {{- $line := trim . " \t\r" -}}
+          {{- if and $line (ne $line "---") -}}
+            {{- $figures = $figures | append $line -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if $figures -}}
+        <div class="figure-slide figure-slide-split">
+          {{- range $figures -}}
+            {{- partial "figure-from-line.html" . -}}
+          {{- end -}}
+        </div>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  </div>
+  <button type="button" class="figure-carousel-btn figure-carousel-next" aria-label="Next figures">›</button>
+</div>

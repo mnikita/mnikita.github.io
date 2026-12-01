@@ -1,0 +1,16 @@
+{{- $src := .Get "src" -}}
+{{- $path := printf "static/%s" $src -}}
+{{- $alt := .Get "alt" | default "Nikita Maurer" -}}
+<figure class="about-portrait-wrap">
+{{- if and $src (fileExists $path) -}}
+<img class="about-portrait" src="{{ $src | relURL }}" alt="{{ $alt }}">
+{{- else -}}
+<div class="about-portrait about-portrait-placeholder" role="img" aria-label="Portrait placeholder">
+  <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <circle cx="12" cy="8" r="3.2"></circle>
+    <path d="M5 19.2c1.3-2.8 3.6-4.2 7-4.2s5.7 1.4 7 4.2"></path>
+  </svg>
+</div>
+{{- end -}}
+<figcaption>Nikita Maurer</figcaption>
+</figure>

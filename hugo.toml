@@ -1,0 +1,50 @@
+baseURL = "https://mnikita.github.io/"
+languageCode = "en-us"
+title = "Nikita Maurer"
+theme = "hugo-theme-yassi-main"
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  useProjectCarousel = false
+  enableSearch = true
+  # accentColor = "#297c91"
+  # accentColorDark = "#68c2d5"
+  accentColor = "#e14b1a"
+  accentColorDark = "#ff8b4a"
+
+[params.social]
+  github = "https://github.com/mnikita"
+
+[markup]
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.parser.attribute]
+      block = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 5
+
+[[menus.main]]
+  name = "Projects"
+  pageRef = "/projects"
+  weight = 10
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 20
+
+# CV link is hidden for now. Uncomment to show it in the top bar.
+# [[menus.main]]
+#   name = "CV"
+#   url = "/documents/cv.pdf"
+#   weight = 30

@@ -1,0 +1,6 @@
+{{- $src := . -}}
+{{- $basePath := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+{{- if and (strings.HasPrefix $src "/") $basePath (not (strings.HasPrefix $src $basePath)) -}}
+  {{- $src = printf "%s%s" $basePath $src -}}
+{{- end -}}
+{{- return $src -}}
